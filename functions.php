@@ -20,6 +20,7 @@ $tc4plus_modules = array(
 	'assets',      // CSS/JS: volgorde, lokale bibliotheken, jQuery van WordPress, lokale fonts.
 	'parent-css',  // Gepatchte kopie van de parent-CSS (lettergroottes, focus, linkkleuren).
 	'blocks',      // Gutenberg: container-wrapper, galerijen, eigen ACF-blokken.
+	'lightbox',    // Foto's met een link naar het bestand openen in de vergroting.
 	'password',    // Wachtwoordbeveiligde pagina's en berichten.
 	'templates',   // 404-pagina, berichtenpagina, banners op categorie- en kalenderpagina's.
 	'acf',         // ACF JSON-locaties en aanvullingen op veldgroepen.

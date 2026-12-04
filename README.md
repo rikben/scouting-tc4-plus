@@ -14,7 +14,7 @@ van Scouting Scherpenzeel (MIT-licentie).
 | Pagina's en berichten met een wachtwoord tonen hun inhoud aan iedereen, zonder om een wachtwoord te vragen. Ook nieuwsblokken, overzichten, zoekresultaten en de RSS-feed lieten de tekst zien. | Er verschijnt een wachtwoordformulier (met melding bij een fout wachtwoord). In overzichten staat alleen "Dit bericht is beveiligd met een wachtwoord." |
 | Paginabanners worden niet of half getoond, of de kop breekt midden in een woord. | Banner als echte afbeelding (scherp, `srcset`, goed uitgesneden), kop schaalt mee op mobiel. Ook een banner per categorie en op de homepage als er geen slider is. |
 | Tekstkleur en lettergrootte uit de editor werken niet. | Het thema zette `font-size: 16px` op élk element; dat is weggehaald. Kleur en grootte werken nu op alinea's, koppen, lijsten, groepen en kolommen. Scouting-kleuren staan in het kleurenpalet van de editor. |
-| De galerij toont alle foto's onder elkaar, zonder marges. | Galerijblok en klassieke `[gallery]` staan in een raster. In het galerijblok opent een klik op een foto een vergroting (lightbox) waarin je kunt bladeren. |
+| De galerij toont alle foto's onder elkaar, zonder marges. | Galerijblok en klassieke `[gallery]` staan in een raster. In het galerijblok opent een klik op een foto een vergroting (lightbox) waarin je kunt bladeren, ook als de galerij op "Link naar: Mediabestand" staat en bij galerijen van vóór WordPress 5.9. |
 | WooCommerce-pagina's zien er kapot uit. | WooCommerce-ondersteuning aangemeld, botsingen met Bootstrap opgelost (adresvelden, rijen), knoppen en prijzen in Scouting-stijl, winkelwagen- en afrekenblokken netjes. |
 | Knoppen-blok (core) heeft de verkeerde kleur en vorm. | Knoppen in de Scouting-stijl (pil, hoofdkleur), eigen kleuren blijven werken. |
 | Blokken binnen groepen en kolommen krijgen een extra container, waardoor de opmaak verspringt. | Alleen blokken op het hoogste niveau krijgen een container; "volledige breedte" en "brede breedte" werken. |
@@ -123,9 +123,17 @@ Filters voor ontwikkelaars:
   `html * { font-size: 16px }`) niet met gewone CSS te overschrijven zijn. De kopie wordt
   automatisch vernieuwd als het parent-thema wordt bijgewerkt.
 - `tc4plus_clean_rss`: geef `false` terug om de RSS-feed niet op te schonen.
+- `tc4plus_lightbox_media_links`: geef `false` terug om afbeeldingen met een link naar hun
+  bestand niet in de vergroting te openen.
 
 ## Bekende beperkingen
 
+- Het officiële thema zet de plugin ACF Pro uit bij elke themawissel en pas weer aan bij het
+  volgende bezoek aan het beheer. Open na het wisselen van thema dus meteen een beheerpagina;
+  tot dan geeft de website een foutmelding.
+- Foto's in een klassieke `[gallery]` of in de klassieke editor met een link naar het bestand
+  openen nog steeds het losse bestand. Zet ze om naar een galerij- of afbeeldingsblok (in de
+  editor: blok selecteren → "Omzetten naar blokken").
 - Het officiële thema gebruikt Timber 1.x, dat niet meer wordt onderhouden. Op PHP 8.2 en nieuwer
   geeft Timber veel "Deprecated"-meldingen in het foutenlogboek. Dat is onschuldig, maar zet
   `WP_DEBUG_DISPLAY` uit op je live site.
