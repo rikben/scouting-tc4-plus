@@ -33,8 +33,8 @@ function tc4plus_setup() {
 	remove_filter( 'script_loader_src', 'verwijder_css_js_versienummer', 10 );
 
 	// Beheerbalk weer tonen voor ingelogde gebruikers (de parent verbergt hem voor iedereen).
+	// De instelling "Toon werkbalk bij het bekijken van de site" staat al standaard in het profiel.
 	remove_filter( 'show_admin_bar', '__return_false' );
-	add_action( 'personal_options', '_admin_bar_preferences' );
 }
 add_action( 'after_setup_theme', 'tc4plus_setup', 20 );
 
