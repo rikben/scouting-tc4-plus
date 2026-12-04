@@ -1,0 +1,11 @@
+{% if fields.url.url %}
+	<div class="container no-padding">
+		<div class="row no-gutters">
+			<div class="col">
+				<a class="gb-btn gb-btn-{{ fields.kleur ?: 'blauw' }}" href="{{ fields.url.url }}"{% if fields.url.target %} target="{{ fields.url.target }}" rel="noopener"{% endif %}>{{ fields.tekst ?: fields.url.title }}</a>
+			</div>
+		</div>
+	</div>
+{% elseif is_preview %}
+	<p><em>Kies een link voor deze knop.</em></p>
+{% endif %}

@@ -1,0 +1,58 @@
+# Maakt de zip van het thema.
+# - Bij een gepubliceerde release: zet het versienummer in style.css gelijk aan de tag
+#   (v1.2.3 → 1.2.3) en hangt de zip aan de release. WordPress-sites halen hem daar op.
+# - Bij een pull request: de zip staat als artifact bij de run, om te testen.
+
+name: Thema-zip maken
+
+on:
+  release:
+    types: [published]
+  pull_request:
+
+permissions:
+  contents: write # nodig om de zip aan de release te hangen
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      THEME_SLUG: scouting-tc4-plus
+      ARCHIVE_REF: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+
+      - name: Versie in style.css gelijkzetten met de tag
+        if: github.event_name == 'release'
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::De tag moet een versienummer zijn, zoals v1.2.3 (nu: $GITHUB_REF_NAME)."
+            exit 1
+          fi
+          sed -i -E "s/^Version:[[:space:]]*.*/Version:     ${VERSION}/" style.css
+          grep -n "^Version:" style.css
+
+      - name: Zip maken
+        run: |
+          set -euo pipefail
+          mkdir -p "build/${THEME_SLUG}"
+          rsync -a --exclude '.git*' --exclude '.github' --exclude 'build' --exclude '*.zip' ./ "build/${THEME_SLUG}/"
+          (cd build && zip -qr -X "../${THEME_SLUG}-${ARCHIVE_REF}.zip" "${THEME_SLUG}")
+          unzip -l "${THEME_SLUG}-${ARCHIVE_REF}.zip" | tail -1
+
+      - name: Zip bewaren (pull request)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.THEME_SLUG }}-${{ env.ARCHIVE_REF }}
+          path: ${{ env.THEME_SLUG }}-${{ env.ARCHIVE_REF }}.zip
+
+      - name: Zip aan de release hangen
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" "${{ env.THEME_SLUG }}-${{ env.ARCHIVE_REF }}.zip" --clobber --repo "${{ github.repository }}"

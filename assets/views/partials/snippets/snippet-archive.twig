@@ -1,0 +1,14 @@
+{% set beveiligd = function('post_password_required', post.ID) %}
+{% set thumbnail_url = post.thumbnail ? post.thumbnail.src('medium_large') : '' %}
+{% if not thumbnail_url %}
+	{% set thumbnail_url = function('get_stylesheet_directory_uri') ~ '/assets/img/news-placeholder.png' %}
+{% endif %}
+<div class="item item-archive{{ beveiligd ? ' is-beveiligd' : '' }}">
+	<a href="{{ post.link }}" tabindex="-1" aria-hidden="true"><div class="beeld" style="background-image:url({{ thumbnail_url }});"></div></a>
+	<div class="datum">{{ function('get_the_date', 'd F Y', post.ID) }}</div>
+	<a class="titel" href="{{ post.link }}"><h2>{{ post.title }}</h2></a>
+	<p class="samenvatting">{{ function('tc4plus_excerpt', post, 25) }}</p>
+	<div class="lees-meer">
+		<a href="{{ post.link }}">Lees verder<span class="screen-reader-text">: {{ post.title }}</span></a>
+	</div>
+</div>

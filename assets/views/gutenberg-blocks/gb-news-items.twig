@@ -1,0 +1,37 @@
+{#
+ # Block Name: Nieuwsitems (handmatig gekozen berichten)
+ # Fix: in de parent ontbrak het sluithaakje in url(...), waardoor de afbeelding niet laadde.
+ #}
+{% set link = function('get_category_link', fields.titel[0].term_id) %}
+{% set placeholder = function('get_stylesheet_directory_uri') ~ '/assets/img/news-placeholder.png' %}
+
+<div class="container no-padding">
+	<div class="row no-gutters">
+		<div class="col">
+			<div id="gb-news-items-{{ block.id }}" class="gb-news-items">
+				{% if fields.titel[0] %}
+					<a href="{{ link }}"><h4>{{ fields.titel[0].name }}</h4></a>
+				{% endif %}
+				<div class="news-items">
+					{% for item in fields.news_items %}
+						{% set pid = item.ID ?: item %}
+						{% set thumbnail_url = function('post_password_required', pid) ? '' : function('get_the_post_thumbnail_url', pid, 'medium_large') %}
+						<div class="news-item">
+							<a class="titel" href="{{ function('get_permalink', pid) }}">
+								<div class="beeld" style="background-image:url({{ thumbnail_url ?: placeholder }});">
+									<span class="datum">{{ function('get_the_date', 'd F Y', pid) }}</span>
+								</div>
+								<h5>{{ function('get_the_title', pid) }}</h5>
+							</a>
+							<div class="tekst">{{ function('tc4plus_excerpt', pid, 25) }}</div>
+							<a class="lees-meer" href="{{ function('get_permalink', pid) }}">Lees meer<span class="screen-reader-text">: {{ function('get_the_title', pid) }}</span></a>
+						</div>
+					{% endfor %}
+				</div>
+				{% if fields.titel[0] %}
+					<a class="meer-nieuws" href="{{ link }}">Meer {{ fields.titel[0].name }}</a>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>

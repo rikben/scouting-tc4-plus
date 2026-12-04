@@ -1,0 +1,25 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+	<div id="container-page" class="page niet-gevonden">
+		{% if post %}
+			<div class="container no-padding">
+				<h1 class="titel">{{ post.title }}</h1>
+			</div>
+			{% if post.thumbnail %}
+				<div class="item-beeld">
+					<img alt="" class="img-fluid" src="{{ post.thumbnail.src('large') }}" />
+				</div>
+			{% endif %}
+			<div class="item-content">
+				{% include 'partials/tc4plus-content.twig' %}
+			</div>
+		{% else %}
+			<div class="container no-padding">
+				<h1 class="titel">Pagina niet gevonden</h1>
+				<p>Sorry, deze pagina bestaat niet (meer). Misschien is hij verplaatst of verwijderd. Zoek hieronder of ga naar de <a href="{{ site.link }}">homepagina</a>.</p>
+				{% include 'partials/searchform.twig' %}
+			</div>
+		{% endif %}
+	</div>
+{% endblock %}

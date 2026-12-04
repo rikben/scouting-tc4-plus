@@ -1,0 +1,14 @@
+{% set datum = post.meta('datum') %}
+{% set jaar = datum | slice(0, 4) %}
+{% set maand = datum | slice(4, 2) %}
+{% set dag = datum | slice(6, 2) %}
+{% set thumbnail_url = post.thumbnail ? post.thumbnail.src('medium_large') : function('get_stylesheet_directory_uri') ~ '/assets/img/news-placeholder.png' %}
+<div class="item item-archive">
+	<a href="{{ post.link }}" tabindex="-1" aria-hidden="true"><div class="beeld" style="background-image:url({{ thumbnail_url }});"></div></a>
+	<div class="datum">{{ dag }}.{{ maand }}.{{ jaar }}</div>
+	<a class="titel" href="{{ post.link }}"><h2>{{ post.title }}</h2></a>
+	<p class="samenvatting">{{ function('tc4plus_excerpt', post, 20) }}</p>
+	<div class="lees-meer">
+		<a href="{{ post.link }}">Lees verder<span class="screen-reader-text">: {{ post.title }}</span></a>
+	</div>
+</div>

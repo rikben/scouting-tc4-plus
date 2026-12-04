@@ -1,0 +1,68 @@
+{#
+ # Basislay-out. Varianten via tc4_layout:
+ #   default     – zoals het parent-thema
+ #   contentonly – logo, banner, inhoud en footer; geen menu en geen kruimelpad
+ #   empty       – alleen de inhoud (geen header, banner of footer)
+ #}
+{% set layout = tc4_layout ?: 'default' %}
+{% set menu_type = options.menu_type %}
+{% set color_primary = options.hoofdkleur %}
+{% set color_secundary = options.steunkleur %}
+
+{% set is_front = function('is_front_page') %}
+{% set is_cat = function('is_category') %}
+{% set toon_slider = is_front and slider and 1 == slider.slider_tonen %}
+{% set toon_banner = layout != 'empty' and not toon_slider and ((banner and 1 == banner.banner_tonen) or is_cat) %}
+{% set heeft_banner = (toon_slider or toon_banner) ? 'has-banner' : 'no-banner' %}
+
+{% include 'html-header.twig' %}
+<body class="{{ body_class }} {{ extra_body_class }} {{ color_primary }} {{ color_secundary }} tc4-layout-{{ layout }}" data-template="base.twig">
+	{{ function('wp_body_open') }}
+	<a class="skip-link" href="#main">Naar de inhoud</a>
+	<div id="grid" class="tc4-layout-{{ layout }}">
+		{% if layout != 'empty' %}
+			{% set logo %}
+				<a href="{{ site.link }}" rel="home">
+					{% if options.logo.url %}
+						<img alt="{{ site.name }}" class="img-fluid" src="{{ options.logo.url }}" />
+					{% else %}
+						<span class="tc4plus-sitenaam">{{ site.name }}</span>
+					{% endif %}
+				</a>
+			{% endset %}
+			{% if 'menu-top' == menu_type %}
+				<div id="header" class="{{ menu_type }}">
+					<div id="container-logo" class="{{ 1 == options.achtergrond_logo_tonen ? 'has-bg' : 'no-bg' }}">{{ logo }}</div>
+					{% if layout == 'default' %}{% include 'partials/navigation/menu.twig' %}{% endif %}
+				</div>
+			{% else %}
+				<div id="header" class="container no-padding {{ menu_type }}">
+					<div id="container-logo">{{ logo }}</div>
+					{% if layout == 'default' %}{% include 'partials/navigation/menu.twig' %}{% endif %}
+				</div>
+			{% endif %}
+
+			{% if toon_slider %}
+				{% include 'partials/slider.twig' %}
+			{% elseif toon_banner %}
+				{% include 'partials/banner.twig' with { 'is_cat': is_cat, 'heeft_banner': heeft_banner } %}
+			{% endif %}
+		{% endif %}
+
+		<div id="main" tabindex="-1" class="{{ layout == 'empty' ? 'content-empty' : heeft_banner }}{{ layout == 'contentonly' ? ' content-only' : '' }}">
+			{% if layout == 'default' and not is_front %}
+				{% include 'partials/navigation/breadcrumbs.twig' %}
+			{% endif %}
+			{% block content %}
+			{% endblock %}
+		</div>
+
+		{% if layout != 'empty' %}
+			<div id="footer">
+				{% include 'footer.twig' %}
+			</div>
+		{% endif %}
+	</div>
+	{{ function('wp_footer') }}
+</body>
+</html>

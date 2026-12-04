@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": false,
+		"color": {
+			"custom": true,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "scouting-groen", "color": "#00a551", "name": "Scouting groen" },
+				{ "slug": "scouting-blauw", "color": "#0066b2", "name": "Scouting blauw" },
+				{ "slug": "scouting-rood", "color": "#e1071a", "name": "Scouting rood" },
+				{ "slug": "scouting-oranje", "color": "#f2940a", "name": "Scouting oranje" },
+				{ "slug": "scouting-geel", "color": "#fcdd17", "name": "Scouting geel" },
+				{ "slug": "scouting-paars", "color": "#921c7f", "name": "Scouting paars" },
+				{ "slug": "lichtgroen", "color": "#cceddc", "name": "Lichtgroen" },
+				{ "slug": "donkergrijs", "color": "#222222", "name": "Donkergrijs" },
+				{ "slug": "grijs", "color": "#696966", "name": "Grijs" },
+				{ "slug": "lichtgrijs", "color": "#f6f6f6", "name": "Lichtgrijs" },
+				{ "slug": "wit", "color": "#ffffff", "name": "Wit" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fontSizes": [
+				{ "slug": "small", "size": "0.875rem", "name": "Klein" },
+				{ "slug": "normal", "size": "1.125rem", "name": "Normaal" },
+				{ "slug": "medium", "size": "1.375rem", "name": "Middel" },
+				{ "slug": "large", "size": "1.75rem", "name": "Groot" },
+				{ "slug": "x-large", "size": "2.5rem", "name": "Extra groot" }
+			]
+		},
+		"layout": {
+			"contentSize": "1140px",
+			"wideSize": "1320px"
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw" ]
+		},
+		"blocks": {
+			"core/image": {
+				"lightbox": {
+					"enabled": true,
+					"allowEditing": true
+				}
+			}
+		}
+	}
+}

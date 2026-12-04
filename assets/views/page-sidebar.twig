@@ -1,0 +1,24 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+	<div id="container-page" class="container no-padding page">
+		<div class="row no-gutters">
+			<div class="col">
+				<h1 class="titel">{{ post.title }}</h1>
+			</div>
+		</div>
+		<div class="row no-gutters">
+			<div class="col-12 col-md-7 col-lg-8 tc4plus-main-col">
+				{% if post.thumbnail %}
+					<div class="uitgelicht-beeld">
+						<img alt="" class="img-fluid" src="{{ post.thumbnail.src('large') }}" />
+					</div>
+				{% endif %}
+				{% include 'partials/tc4plus-content.twig' with { 'wrap': false } %}
+			</div>
+			<div class="col-12 col-md-5 col-lg-4">
+				{% include 'partials/sidebar.twig' with { 'context': 'page' } %}
+			</div>
+		</div>
+	</div>
+{% endblock %}

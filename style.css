@@ -1,0 +1,743 @@
+/*
+Theme Name:  Scouting TC4 Plus
+Description: Child theme voor het Scouting Nederland TC4-thema (scoutingnl 2020). Lost op: wachtwoordpagina's, galerijen, tekstkleur en -grootte, WooCommerce-blokken, banners, 404-pagina, toegankelijkheid en AVG (geen externe CDN's). Gebaseerd op "Scouting TC4 - Verbeterd" van Scouting Scherpenzeel.
+Version:     1.0.0
+Theme URI:   https://github.com/rikben/scouting-tc4-plus
+Update URI:  https://github.com/rikben/scouting-tc4-plus
+Template:    hansrochat-scouting-2020-7696afcbde3b
+Requires at least: 6.4
+Requires PHP: 7.4
+License:     MIT
+License URI: https://opensource.org/licenses/MIT
+Text Domain: scouting-tc4-plus
+*/
+
+/*
+ * Deze stylesheet laadt NA Bootstrap en de CSS van het parent-thema. Daardoor is
+ * !important bijna nergens meer nodig en kun je in "Extra CSS" alles overschrijven.
+ *
+ * Inhoud
+ *  1. Kleuren (variabelen)
+ *  2. Toegankelijkheid
+ *  3. Tekst: lettergrootte en kleur uit de blokeditor
+ *  4. Blokken: knoppen, afbeeldingen, galerijen, uitlijning
+ *  5. Header, banner en lay-outs
+ *  6. Wachtwoordformulier
+ *  7. Thema-onderdelen (kruimelpad, knoppen, nieuws, callout, zijbalk)
+ *  8. Animaties
+ *  9. Formulieren (Contact Form 7) en .luctor-form
+ * 10. reCAPTCHA
+ */
+
+/* ==========================================================================
+   1. Kleuren
+   ========================================================================== */
+
+body {
+	--tc4-groen: #00a551;
+	--tc4-blauw: #0066b2;
+	--tc4-rood: #e1071a;
+	--tc4-geel: #fcdd17;
+	--tc4-oranje: #f2940a;
+	--tc4-paars: #921c7f;
+	--tc4-zwart: #222;
+	--tc4-grijs: #696966;
+	--tc4-rand: #ccc;
+	--tc4-licht: #f6f6f6;
+
+	/* Hoofd- en steunkleur volgen Site Settings > Kleuren. */
+	--tc4-main: var(--tc4-groen);
+	--tc4-main-tekst: #fff;
+	--tc4-support: var(--tc4-blauw);
+}
+
+body.blue-main { --tc4-main: var(--tc4-blauw); }
+body.red-main { --tc4-main: var(--tc4-rood); }
+body.yellow-main { --tc4-main: var(--tc4-geel); --tc4-main-tekst: var(--tc4-zwart); }
+body.orange-main { --tc4-main: var(--tc4-oranje); }
+body.purple-main { --tc4-main: var(--tc4-paars); }
+
+body.green-support { --tc4-support: var(--tc4-groen); }
+body.red-support { --tc4-support: var(--tc4-rood); }
+body.yellow-support { --tc4-support: #b39c00; }
+body.orange-support { --tc4-support: var(--tc4-oranje); }
+body.purple-support { --tc4-support: var(--tc4-paars); }
+
+/* ==========================================================================
+   2. Toegankelijkheid
+   ========================================================================== */
+
+/* Zichtbare focus voor toetsenbordgebruikers (de parent verborg elke focusrand). */
+:focus-visible {
+	outline: 3px solid var(--tc4-support);
+	outline-offset: 2px;
+}
+
+#main:focus {
+	outline: none;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.skip-link {
+	background: #fff;
+	border-radius: 0 0 4px 4px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+	color: var(--tc4-zwart);
+	font-weight: 700;
+	left: 1rem;
+	padding: 0.75rem 1rem;
+	position: absolute;
+	top: -200px;
+	z-index: 100000;
+}
+
+.skip-link:focus {
+	top: 0;
+}
+
+/* ==========================================================================
+   3. Tekst: lettergrootte en kleur uit de blokeditor
+   ========================================================================== */
+
+/*
+ * Inline tekst (vet, cursief, links, markeringen) erft de grootte van de alinea.
+ * Normaal regelt de gepatchte parent-CSS dit al (zie inc/parent-css.php); dit is
+ * de reserve voor als die kopie niet gemaakt kon worden.
+ */
+:is(p, li, dt, dd, td, th, blockquote, figcaption, label, h1, h2, h3, h4, h5, h6) :is(a, abbr, b, cite, code, em, i, kbd, mark, q, s, span, strong, time, u) {
+	font-size: inherit;
+}
+
+/* Een lettergrootte op een groep, kolom of lijst geldt ook voor de tekst erin. */
+:is([class*="-font-size"], [style*="font-size"]):not(h1, h2, h3, h4, h5, h6) :is(p, li, dt, dd, td, th, figcaption, blockquote, cite):not([class*="-font-size"]):not([style*="font-size"]) {
+	font-size: inherit;
+}
+
+/* Tekstkleur via de werkbalk ("markeren"): geen gele achtergrond of opvulling van Bootstrap. */
+mark.has-inline-color {
+	padding: 0;
+}
+
+/* Een tekstkleur op een groep, kolom of lijst geldt ook voor koppen en alinea's erin. */
+.has-text-color :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote, figcaption, cite):not(.has-text-color) {
+	color: inherit;
+}
+
+/* ==========================================================================
+   4. Blokken
+   ========================================================================== */
+
+/* --- Knoppen (core/button) in Scouting-stijl ------------------------------ */
+
+.wp-block-button__link,
+.wp-block-file__button,
+.gb-btn {
+	align-items: center;
+	border: 2px solid transparent;
+	border-radius: 50px;
+	box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	display: inline-flex;
+	font-size: 1rem;
+	font-weight: 600;
+	gap: 0;
+	line-height: 1.2;
+	padding: 12px 30px;
+	text-align: center;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: all 0.2s ease-in-out;
+}
+
+.wp-block-button__link:not(.has-background) {
+	background-color: var(--tc4-main);
+}
+
+.wp-block-button__link:not(.has-text-color) {
+	color: var(--tc4-main-tekst);
+}
+
+.is-style-outline > .wp-block-button__link:not(.has-background) {
+	background-color: transparent;
+	border-color: currentColor;
+	box-shadow: none;
+}
+
+.is-style-outline > .wp-block-button__link:not(.has-text-color) {
+	color: var(--tc4-main);
+}
+
+.wp-block-button__link:hover,
+.wp-block-button__link:focus,
+.wp-block-file__button:hover,
+.gb-btn:hover {
+	filter: brightness(0.92);
+	text-decoration: none;
+}
+
+/* Pijltje zoals de knoppen van het thema (alleen bij de eigen knoppen en downloadknop). */
+.gb-btn::after,
+.wp-block-file__button::after {
+	border-style: solid;
+	border-width: 2px 2px 0 0;
+	content: "";
+	display: inline-block;
+	height: 0.8em;
+	margin-left: 20px;
+	transform: rotate(45deg);
+	transition: all 0.3s ease;
+	width: 0.8em;
+}
+
+.gb-btn:hover::after,
+.wp-block-file__button:hover::after {
+	margin-left: 30px;
+	margin-right: -10px;
+}
+
+.gb-btn,
+.gb-btn:hover,
+.gb-btn:focus,
+.wp-block-file__button,
+.wp-block-file__button:hover {
+	color: #fff;
+}
+
+.gb-btn-blauw,
+.wp-block-file__button { background-color: var(--tc4-blauw); }
+.gb-btn-groen { background-color: var(--tc4-groen); }
+.gb-btn-rood { background-color: var(--tc4-rood); }
+.gb-btn-oranje { background-color: var(--tc4-oranje); }
+.gb-btn-paars { background-color: var(--tc4-paars); }
+.gb-btn-zwart { background-color: #000; }
+.gb-btn-geel,
+.gb-btn-geel:hover,
+.gb-btn-geel:focus {
+	background-color: var(--tc4-geel);
+	color: var(--tc4-zwart);
+}
+
+/* Ruimte onder een rij knoppen, zoals onder een alinea. */
+.wp-block-buttons {
+	margin-bottom: 1rem;
+}
+
+/* --- Afbeeldingen --------------------------------------------------------- */
+
+.wp-block-image img {
+	height: auto;
+	max-width: 100%;
+}
+
+.wp-block-image.aligncenter,
+.wp-block-image .aligncenter {
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+
+.wp-block-image figcaption,
+.wp-block-gallery figcaption,
+.wp-caption-text {
+	color: var(--tc4-grijs);
+	font-size: 0.875rem;
+}
+
+/* --- Galerijblok ------------------------------------------------------------ */
+
+.wp-block-gallery {
+	margin-bottom: 2rem;
+	margin-top: 2rem;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+	color: #fff;
+	font-size: 0.8125rem;
+}
+
+/* --- Klassieke galerij ([gallery]-shortcode) ------------------------------- */
+
+div.gallery[class*="gallery-columns-"][id] {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: repeat(var(--tc4-kolommen, 3), minmax(0, 1fr));
+	margin: 2rem 0;
+}
+
+.gallery-columns-1 { --tc4-kolommen: 1; }
+.gallery-columns-2 { --tc4-kolommen: 2; }
+.gallery-columns-3 { --tc4-kolommen: 3; }
+.gallery-columns-4 { --tc4-kolommen: 4; }
+.gallery-columns-5 { --tc4-kolommen: 5; }
+.gallery-columns-6 { --tc4-kolommen: 6; }
+.gallery-columns-7 { --tc4-kolommen: 7; }
+.gallery-columns-8 { --tc4-kolommen: 8; }
+.gallery-columns-9 { --tc4-kolommen: 9; }
+
+div.gallery[class*="gallery-columns-"][id] .gallery-item {
+	display: block;
+	margin: 0;
+	max-width: none;
+	width: auto !important; /* De parent zet hier 23% met hoge specificiteit. */
+}
+
+div.gallery[class*="gallery-columns-"][id] .gallery-icon img {
+	aspect-ratio: 1;
+	display: block;
+	height: auto;
+	object-fit: cover;
+	width: 100%;
+}
+
+div.gallery[class*="gallery-columns-"][id] .gallery-caption {
+	font-size: 0.875rem;
+	margin: 0.25rem 0 0;
+}
+
+@media (max-width: 600px) {
+	div.gallery[class*="gallery-columns-"][id]:not(.gallery-columns-1) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* --- Uitlijning ------------------------------------------------------------- */
+
+.container-wide {
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 1320px;
+	padding-left: 15px;
+	padding-right: 15px;
+	width: 100%;
+}
+
+.item-content > .alignfull {
+	margin-left: 0;
+	margin-right: 0;
+	max-width: none;
+	width: 100%;
+}
+
+.item-content > .alignfull,
+.item-content > .container-wide {
+	margin-bottom: 2rem;
+	margin-top: 2rem;
+}
+
+/* Tekst in een cover-blok is wit, ook als de hoofdkleur anders zegt. */
+.wp-block-cover :is(p, h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: #fff;
+}
+
+/* ==========================================================================
+   5. Header, banner en lay-outs
+   ========================================================================== */
+
+/* Beheerbalk (die de parent verborg) niet over de vaste header heen. */
+@media (min-width: 1025px) {
+	.admin-bar #header.menu-top {
+		top: 32px;
+	}
+}
+
+.admin-bar #container-nav.menu-side #mobile-menu,
+.admin-bar #container-nav.menu-side #main-menu {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar #container-nav.menu-side #mobile-menu,
+	.admin-bar #container-nav.menu-side #main-menu {
+		top: 46px;
+	}
+}
+
+.tc4plus-sitenaam {
+	color: var(--tc4-main);
+	font-family: "Roboto Slab", serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+/* --- Banner --------------------------------------------------------------- */
+
+#banner {
+	overflow: hidden;
+	position: relative;
+}
+
+#banner.hoog {
+	height: auto;
+	min-height: clamp(300px, 50vw, 580px);
+}
+
+#banner.laag {
+	height: auto;
+	min-height: clamp(200px, 32vw, 380px);
+}
+
+#banner .tc4plus-banner-img {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	position: absolute;
+	width: 100%;
+	z-index: 0;
+}
+
+#banner > .container {
+	position: relative;
+	z-index: 1;
+}
+
+.tc4plus-banner-kop {
+	color: #fff;
+	font-family: "Urban Jungle", "Roboto Slab", serif;
+	font-size: clamp(2rem, 1.2rem + 4vw, 5rem);
+	hyphens: auto;
+	letter-spacing: 0.25rem;
+	line-height: 1.15;
+	margin: 0;
+	max-width: 60%;
+	overflow-wrap: break-word;
+	text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 1024px) {
+	.tc4plus-banner-kop {
+		max-width: 100%;
+	}
+}
+
+/* --- Lay-outs van de paginasjablonen -------------------------------------- */
+
+#grid.tc4-layout-empty {
+	display: block;
+}
+
+#main.content-empty {
+	padding: 1rem 0 3rem;
+}
+
+/* ==========================================================================
+   6. Wachtwoordformulier
+   ========================================================================== */
+
+.tc4plus-protected {
+	margin: 1rem 0 3rem;
+}
+
+.post-password-form {
+	background: var(--tc4-licht);
+	border-left: 4px solid var(--tc4-main);
+	max-width: 640px;
+	padding: 1.5rem 1.75rem;
+}
+
+.post-password-form p {
+	margin-bottom: 1rem;
+}
+
+.post-password-form p:last-child {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-bottom: 0;
+}
+
+.post-password-form label {
+	flex: 1 1 240px;
+	font-weight: 700;
+	margin: 0;
+}
+
+.post-password-form input[type="password"] {
+	background: #fff;
+	border: 1px solid var(--tc4-rand);
+	border-radius: 3px;
+	display: block;
+	font: inherit;
+	font-weight: 400;
+	margin-top: 0.35rem;
+	padding: 0.6rem 0.75rem;
+	width: 100%;
+}
+
+.post-password-form input[type="submit"] {
+	background: var(--tc4-main);
+	border: 0;
+	border-radius: 50px;
+	box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	color: var(--tc4-main-tekst);
+	cursor: pointer;
+	font-weight: 600;
+	padding: 0.75rem 1.75rem;
+	text-transform: uppercase;
+}
+
+.tc4plus-password-error {
+	color: #b00020;
+	font-weight: 700;
+}
+
+/* ==========================================================================
+   7. Thema-onderdelen
+   ========================================================================== */
+
+/* Kruimelpad in de stijl van scouting.nl. */
+body.tc4plus #breadcrumbs {
+	color: var(--tc4-grijs);
+	margin: 0 0 3rem;
+}
+
+body.tc4plus #breadcrumbs a {
+	color: var(--tc4-grijs);
+}
+
+body.tc4plus #breadcrumbs :is(a, .breadcrumb_last) {
+	font-size: 0.875rem;
+}
+
+#breadcrumbs > span {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+/* Knoppen van het thema: pijltje netjes uitgelijnd. */
+.btn,
+.meer-nieuws {
+	display: inline-flex;
+}
+
+/* Zijbalk scrolt mee. */
+#sidebar {
+	position: sticky;
+	top: 100px;
+}
+
+/* Callout: afbeelding verbergen op mobiel. */
+@media (max-width: 768px) {
+	.gb-callout .beeld {
+		display: none;
+	}
+
+	.gb-callout .callout {
+		margin-top: -320px;
+	}
+}
+
+/* Beveiligd bericht in een overzicht. */
+.item-archive.is-beveiligd .samenvatting {
+	font-style: italic;
+}
+
+/* ==========================================================================
+   8. Animaties (alleen als JavaScript werkt en de bezoeker geen beperkte beweging wil)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+	.tc4plus-js :is(.news-item, .gb-callout, .item-archive, .featured-item) {
+		transition: opacity 1s ease, transform 1s ease;
+	}
+
+	.tc4plus-js:not(.tc4plus-no-anim) :is(.news-item, .gb-callout, .item-archive, .featured-item):not(.appear) {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.butterfly__container {
+		display: none;
+	}
+}
+
+/* ==========================================================================
+   9. Formulieren (Contact Form 7)
+   ========================================================================== */
+
+.wpcf7 {
+	background-color: #f9f9f9;
+	border: 0;
+	padding: 1.5rem;
+	text-align: left;
+}
+
+.wpcf7 form {
+	font-size: 1.125rem;
+	margin: 0 auto;
+	width: 100%;
+}
+
+.wpcf7 form label {
+	font-weight: 700;
+	margin-top: 0;
+	width: 100%;
+}
+
+.wpcf7 form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="date"], input[type="time"], input[type="password"], input[type="search"], input[type="file"], textarea, select) {
+	background-color: #fff;
+	border: 1px solid var(--tc4-rand);
+	border-radius: 3px;
+	font: inherit;
+	font-weight: 400;
+	padding: 0.6rem 0.75rem;
+	width: 100%;
+}
+
+.wpcf7 form .wpcf7-list-item {
+	display: block;
+	margin: 0;
+}
+
+.wpcf7 form .wpcf7-list-item label {
+	align-items: center;
+	display: flex;
+	font-weight: 400;
+	gap: 0.5rem;
+	margin: 0;
+}
+
+.wpcf7 form :is(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--tc4-main);
+	height: 1.1em;
+	margin: 0;
+	width: 1.1em;
+}
+
+.wpcf7 form :is(input[type="submit"], button[type="submit"]) {
+	background-color: var(--tc4-blauw);
+	border: 0;
+	color: #fff;
+	float: none;
+	font-size: 1rem;
+	margin-top: 0.5rem;
+}
+
+.wpcf7 form.submitting :is(input[type="submit"], button[type="submit"]) {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.wpcf7 .wpcf7-not-valid {
+	border-color: #b00020;
+	box-shadow: inset 0 0 0 1px #b00020;
+}
+
+.wpcf7 .wpcf7-not-valid-tip {
+	color: #b00020;
+	font-size: 0.875em;
+	font-weight: 400;
+}
+
+.wpcf7-spinner {
+	margin: 0 0 0 0.75rem;
+	vertical-align: middle;
+}
+
+/* --- .luctor-form (eigen formulieropmaak) --------------------------------- */
+
+.wpcf7 .luctor-form {
+	margin: 0 auto;
+	max-width: 800px;
+}
+
+.wpcf7 .luctor-form h3 {
+	border-bottom: 1px solid #ddd;
+	margin-bottom: 1.25rem;
+	margin-top: 2.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.wpcf7 .luctor-form h4 {
+	margin-top: 1.5rem;
+}
+
+.wpcf7 .luctor-form label {
+	display: block;
+	margin: 0.9rem 0;
+}
+
+.wpcf7 .luctor-form label .wpcf7-form-control-wrap {
+	display: block;
+	margin-top: 0.35rem;
+}
+
+.wpcf7 .luctor-form .luctor-grid {
+	column-gap: 1.25rem;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/*
+ * Toevoeging: Contact Form 7 zet regels die op elkaar volgen samen in één <p> met <br>.
+ * Daardoor kreeg het raster maar één kind (velden onder elkaar) en kwam er een lege
+ * regel tussen de velden. Zo werkt het raster ook met die automatische <p>'s.
+ */
+.wpcf7 .luctor-form .luctor-grid > p {
+	display: contents;
+}
+
+.wpcf7 .luctor-form :is(label, .wpcf7-form-control-wrap) + br {
+	display: none;
+}
+
+.wpcf7 .luctor-form > p {
+	margin-bottom: 0;
+}
+
+.wpcf7 .luctor-form :is(input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]), select, textarea) {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 0.7rem;
+	width: 100%;
+}
+
+.wpcf7 .luctor-form .wpcf7-list-item {
+	display: block;
+	margin: 0.4rem 0;
+}
+
+.wpcf7 .luctor-form .wpcf7-list-item label {
+	margin: 0;
+}
+
+.wpcf7 .luctor-form .wpcf7-submit {
+	cursor: pointer;
+	padding: 0.9rem 1.6rem;
+}
+
+@media (max-width: 640px) {
+	.wpcf7 .luctor-form .luctor-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ==========================================================================
+   10. reCAPTCHA
+   ========================================================================== */
+
+/* Badge alleen verbergen als de formulieren de verplichte vermelding tonen (zie inc/forms.php). */
+.tc4plus-recaptcha-verborgen .grecaptcha-badge {
+	visibility: hidden;
+}
+
+.tc4plus-recaptcha-notice {
+	color: var(--tc4-grijs);
+	font-size: 0.8125rem;
+	margin: 1rem 0 0;
+}

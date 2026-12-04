@@ -1,0 +1,56 @@
+{
+    "key": "group_tc4plus_categoriebanner",
+    "title": "Banner (categorie)",
+    "fields": [
+        {
+            "key": "field_tc4plus_cat_banner_kop",
+            "label": "Kop in de banner",
+            "name": "banner_kop",
+            "type": "text",
+            "instructions": "Optioneel. Tekst die groot in de banner van deze categoriepagina staat.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": { "width": "", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "maxlength": ""
+        },
+        {
+            "key": "field_tc4plus_cat_banner_beeld",
+            "label": "Afbeelding in de banner",
+            "name": "banner_beeld",
+            "type": "image",
+            "instructions": "Optioneel. Zonder afbeelding wordt de standaard bannerafbeelding uit Site Settings gebruikt.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": { "width": "", "class": "", "id": "" },
+            "return_format": "array",
+            "preview_size": "medium",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": ""
+        }
+    ],
+    "location": [
+        [
+            { "param": "taxonomy", "operator": "==", "value": "category" }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Scouting TC4 Plus: banner per categorie.",
+    "show_in_rest": 0,
+    "modified": 1764835200
+}

@@ -1,0 +1,23 @@
+{% if slider and 1 == slider.slider_tonen %}
+	{% if 'slider' == slider.type and slider.slides %}
+		<div id="container-slider">
+			<ul id="slider">
+				{% for slide in slider.slides %}
+					<li class="slide" style="background-image:url({{ slide.achtergrondbeeld.sizes['2048x2048'] ?: slide.achtergrondbeeld.url }});">
+						<h5>{{ slide.kop }}</h5>
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+	{% elseif 'video' == slider.type %}
+		<div id="container-video">
+			<div id="video">
+				{# Video uit het parent-thema; theme.link wees in een child theme naar de verkeerde map. #}
+				<video playsinline autoplay loop muted src="{{ function('get_template_directory_uri') }}/assets/video/video-banner.mp4"></video>
+			</div>
+			<div id="container-kop" class="container no-padding">
+				<h5>{{ slider.video_kop }}</h5>
+			</div>
+		</div>
+	{% endif %}
+{% endif %}

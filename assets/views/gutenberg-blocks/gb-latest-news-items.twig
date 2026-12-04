@@ -1,0 +1,32 @@
+{#
+ # Block Name: Laatste nieuwsitems (automatisch de nieuwste berichten)
+ #}
+{% set link = fields.titel[0] ? function('get_category_link', fields.titel[0].term_id) : function('get_post_type_archive_link', 'post') %}
+{% set titel = fields.titel[0] ? fields.titel[0].name : 'Nieuws' %}
+{% set placeholder = function('get_stylesheet_directory_uri') ~ '/assets/img/news-placeholder.png' %}
+
+<div class="container no-padding">
+	<div class="row no-gutters">
+		<div class="col">
+			<div id="gb-news-items-{{ block.id }}" class="gb-news-items">
+				<a href="{{ link }}"><h4>{{ titel }}</h4></a>
+				<div class="news-items">
+					{% for item in featured %}
+						{% set thumbnail_url = function('get_the_post_thumbnail_url', item.ID, 'medium_large') %}
+						<div class="news-item">
+							<a class="titel" href="{{ item.link }}">
+								<div class="beeld" style="background-image:url({{ thumbnail_url ?: placeholder }});">
+									<span class="datum">{{ function('get_the_date', 'd F Y', item.ID) }}</span>
+								</div>
+								<h5>{{ item.title }}</h5>
+							</a>
+							<div class="tekst">{{ function('tc4plus_excerpt', item, 25) }}</div>
+							<a class="lees-meer" href="{{ item.link }}">Lees meer<span class="screen-reader-text">: {{ item.title }}</span></a>
+						</div>
+					{% endfor %}
+				</div>
+				<a class="meer-nieuws" href="{{ link }}">Meer {{ titel }}</a>
+			</div>
+		</div>
+	</div>
+</div>

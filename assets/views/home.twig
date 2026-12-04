@@ -1,0 +1,14 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+	<div id="container-page" class="home">
+		{% if post.thumbnail %}
+			<div class="item-beeld">
+				<img alt="" class="img-fluid" src="{{ post.thumbnail.src('large') }}" />
+			</div>
+		{% endif %}
+		<div id="item-content" class="item-content">
+			{% include 'partials/tc4plus-content.twig' %}
+		</div>
+	</div>
+{% endblock %}

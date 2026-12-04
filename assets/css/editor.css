@@ -1,0 +1,56 @@
+/*
+ * Opmaak in de blokeditor, zodat die meer op de website lijkt.
+ * De fonts staan in het parent-thema (zelfde themamap, dus relatieve paden).
+ */
+@font-face { font-family: 'Poppins'; src: url('../../../hansrochat-scouting-2020-7696afcbde3b/assets/fonts/Poppins-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../../../hansrochat-scouting-2020-7696afcbde3b/assets/fonts/Poppins-Italic.otf') format('opentype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../../../hansrochat-scouting-2020-7696afcbde3b/assets/fonts/Poppins-SemiBold.otf') format('opentype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('../../../hansrochat-scouting-2020-7696afcbde3b/assets/fonts/Poppins-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Roboto Slab'; src: url('../../../hansrochat-scouting-2020-7696afcbde3b/assets/fonts/RobotoSlab-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+body {
+	color: #222;
+	font-family: 'Poppins', sans-serif;
+	font-size: 16px;
+}
+
+p,
+li {
+	font-size: 1.125rem;
+	line-height: 1.9;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: #222;
+	font-family: 'Roboto Slab', serif;
+	font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.6rem; }
+h4, h5, h6 { font-size: 1.28rem; }
+
+.editor-post-title__input,
+.wp-block-post-title {
+	color: #00a551;
+}
+
+a {
+	color: #00a551;
+}
+
+.wp-block-button__link {
+	border-radius: 50px;
+	font-weight: 600;
+	padding: 12px 30px;
+	text-transform: uppercase;
+}
+
+.wp-block-button__link:not(.has-background) {
+	background-color: #00a551;
+}
+
+.wp-block-button__link:not(.has-text-color) {
+	color: #fff;
+}

@@ -1,0 +1,20 @@
+{# Banner met een responsieve <img> (srcset) in plaats van de volledige originele foto als achtergrond. #}
+{% set banner_type = banner.type ?: 'laag' %}
+{% set beeld = banner.achtergrondbeeld ?: options.standaard_banner_beeld %}
+{% set beeld_id = beeld.ID ?: beeld.id %}
+<div id="banner" class="{{ banner_type }}">
+	{% if beeld_id %}
+		{{ function('wp_get_attachment_image', beeld_id, 'full', false, { 'class': 'tc4plus-banner-img', 'sizes': '100vw', 'loading': 'eager', 'fetchpriority': 'high', 'decoding': 'async', 'alt': '' }) }}
+	{% elseif beeld.url %}
+		<img class="tc4plus-banner-img" src="{{ beeld.url }}" alt="" />
+	{% endif %}
+	<div class="container no-padding">
+		<div class="row no-gutters">
+			<div class="col">
+				{% if banner.kop %}
+					<p class="tc4plus-banner-kop">{{ banner.kop }}</p>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>

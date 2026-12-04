@@ -1,0 +1,143 @@
+/*
+ * Scouting TC4 Plus – WooCommerce
+ * Alleen geladen als WooCommerce actief is.
+ */
+
+.tc4plus-woocommerce {
+	padding-bottom: 3rem;
+}
+
+.tc4plus-woocommerce .woocommerce-products-header__title,
+.tc4plus-woocommerce .product_title {
+	color: var(--tc4-main);
+}
+
+/* --- Botsingen met Bootstrap 4 ------------------------------------------- */
+
+/* Bootstrap maakt van .form-row een flex-rij met negatieve marges. */
+.woocommerce form .form-row,
+.woocommerce-page form .form-row {
+	display: block;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* Bootstrap geeft .col-1/.col-2 een breedte van 8%/16%; WooCommerce gebruikt die namen voor adresblokken. */
+.woocommerce .col2-set .col-1,
+.woocommerce .col2-set .col-2,
+.woocommerce-page .col2-set .col-1,
+.woocommerce-page .col2-set .col-2 {
+	flex: none;
+	max-width: none;
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* --- Velden ---------------------------------------------------------------- */
+
+.woocommerce form .form-row :is(.input-text, select),
+.woocommerce .quantity .qty {
+	background: #fff;
+	border: 1px solid var(--tc4-rand);
+	border-radius: 3px;
+	font: inherit;
+	padding: 0.6rem 0.75rem;
+}
+
+.woocommerce .quantity .qty {
+	width: 4.5em;
+}
+
+.woocommerce .woocommerce-ordering select {
+	background: #fff;
+	border: 1px solid var(--tc4-rand);
+	border-radius: 3px;
+	font: inherit;
+	font-size: 0.9rem;
+	padding: 0.4rem 0.6rem;
+}
+
+/* --- Knoppen in Scouting-stijl ------------------------------------------- */
+
+.woocommerce :is(a.button, button.button, input.button, #respond input#submit),
+.woocommerce-page :is(a.button, button.button, input.button),
+.wc-block-components-button:not(.is-link),
+.wp-block-woocommerce-product-button .wp-block-button__link {
+	background-color: var(--tc4-main);
+	border: 0;
+	border-radius: 50px;
+	box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+	color: var(--tc4-main-tekst);
+	font-weight: 600;
+	padding: 0.85rem 1.75rem;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.woocommerce :is(a.button, button.button, input.button, #respond input#submit):hover,
+.woocommerce-page :is(a.button, button.button, input.button):hover,
+.wc-block-components-button:not(.is-link):hover {
+	background-color: var(--tc4-main);
+	color: var(--tc4-main-tekst);
+	filter: brightness(0.92);
+	text-decoration: none;
+}
+
+.woocommerce :is(a.button.alt, button.button.alt, input.button.alt),
+.woocommerce :is(a.button.alt, button.button.alt, input.button.alt):hover,
+.wc-block-components-checkout-place-order-button:not(.is-link) {
+	background-color: var(--tc4-support);
+	color: #fff;
+}
+
+/* --- Productoverzicht ------------------------------------------------------ */
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	color: var(--tc4-zwart);
+	font-family: "Roboto Slab", serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+.woocommerce ul.products li.product a {
+	text-decoration: none;
+}
+
+.woocommerce :is(ul.products li.product .price, div.product p.price, div.product span.price),
+.wc-block-components-product-price {
+	color: var(--tc4-main);
+	font-weight: 600;
+}
+
+.woocommerce span.onsale {
+	background-color: var(--tc4-rood);
+	color: #fff;
+}
+
+/* --- Meldingen ----------------------------------------------------------- */
+
+.woocommerce :is(.woocommerce-message, .woocommerce-info) {
+	border-top-color: var(--tc4-main);
+}
+
+.woocommerce :is(.woocommerce-message, .woocommerce-info)::before {
+	color: var(--tc4-main);
+}
+
+/* --- Winkelwagen- en afrekenblokken ------------------------------------- */
+
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
+	font-size: 1rem;
+	margin-bottom: 3rem;
+}
+
+.wc-block-components-text-input input,
+.wc-block-components-combobox .wc-block-components-combobox-control input,
+.wc-block-components-select select {
+	font-family: inherit;
+}
+
+.wc-block-components-radio-control__input {
+	accent-color: var(--tc4-main);
+}

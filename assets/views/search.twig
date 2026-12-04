@@ -1,0 +1,32 @@
+{% extends 'base.twig' %}
+
+{% block content %}
+	<div id="container-page" class="zoek">
+		<div class="container no-padding">
+			{% if aantal_resultaten > 0 %}
+				<h1>{{ aantal_resultaten }} {{ aantal_resultaten == 1 ? 'zoekresultaat' : 'zoekresultaten' }} voor &lsquo;{{ function('get_search_query') }}&rsquo;</h1>
+			{% else %}
+				<h1>Helaas! We hebben niks gevonden dat past bij &lsquo;{{ function('get_search_query') }}&rsquo;</h1>
+				{% include 'partials/searchform.twig' %}
+			{% endif %}
+		</div>
+		{% if aantal_resultaten > 0 %}
+			<div class="container no-padding">
+				<div class="{{ class_resultaten }}">
+					{% for post in posts %}
+						<div class="item item-zoekresultaten {{ loop.index is even ? 'even' : 'oneven' }}">
+							<a title="{{ post.title }}" href="{{ post.link }}">
+								<h3>{{ post.title }}</h3>
+								{% if post.thumbnail and not function('post_password_required', post.ID) %}
+									<img alt="" class="beeld alignleft" src="{{ post.thumbnail.src | resize(100, 100) }}" />
+								{% endif %}
+								<p>{{ function('tc4plus_excerpt', post, 30) }}</p>
+							</a>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+			{% include 'partials/navigation/paging.twig' %}
+		{% endif %}
+	</div>
+{% endblock %}
