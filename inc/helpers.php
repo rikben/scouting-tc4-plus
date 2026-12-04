@@ -46,6 +46,8 @@ function tc4plus_excerpt( $post, $words = 25, $more = ' …' ) {
 	$text = excerpt_remove_blocks( $text );
 	$text = strip_shortcodes( $text );
 	$text = wp_strip_all_tags( $text );
+	// Harde spaties uit geplakte tekst: anders telt wp_trim_words de hele tekst als één woord.
+	$text = preg_replace( '~&nbsp;|&#160;|&#x0*a0;|\x{00A0}~iu', ' ', $text ) ?? $text;
 
 	return wp_trim_words( $text, (int) $words, $more );
 }

@@ -16,6 +16,7 @@ van Scouting Scherpenzeel (MIT-licentie).
 | Tekstkleur en lettergrootte uit de editor werken niet. | Het thema zette `font-size: 16px` op élk element; dat is weggehaald. Kleur en grootte werken nu op alinea's, koppen, lijsten, groepen en kolommen. Scouting-kleuren staan in het kleurenpalet van de editor. |
 | De galerij toont alle foto's onder elkaar, zonder marges. | Galerijblok en klassieke `[gallery]` staan in een raster. In het galerijblok opent een klik op een foto een vergroting (lightbox) waarin je kunt bladeren, ook als de galerij op "Link naar: Mediabestand" staat en bij galerijen van vóór WordPress 5.9. |
 | WooCommerce-pagina's zien er kapot uit. | WooCommerce-ondersteuning aangemeld, botsingen met Bootstrap opgelost (adresvelden, rijen), knoppen en prijzen in Scouting-stijl, winkelwagen- en afrekenblokken netjes. |
+| Woorden worden midden in het woord afgebroken ("bi-jeenkomsten"). Dat gebeurt bij geplakte tekst met harde spaties (`&nbsp;`) tussen alle woorden. | Reeksen harde spaties worden bij het weergeven gewone spaties; losse harde spaties (zoals in "€ 300") blijven staan. Ook samenvattingen in overzichten worden weer goed ingekort. |
 | Knoppen-blok (core) heeft de verkeerde kleur en vorm. | Knoppen in de Scouting-stijl (pil, hoofdkleur), eigen kleuren blijven werken. |
 | Blokken binnen groepen en kolommen krijgen een extra container, waardoor de opmaak verspringt. | Alleen blokken op het hoogste niveau krijgen een container; "volledige breedte" en "brede breedte" werken. |
 | Geen zichtbare focus bij toetsenbordgebruik, geen "Naar inhoud"-link. | Focusrand en skiplink toegevoegd; het mobiele menu is toegankelijk. |
@@ -123,6 +124,8 @@ Filters voor ontwikkelaars:
   `html * { font-size: 16px }`) niet met gewone CSS te overschrijven zijn. De kopie wordt
   automatisch vernieuwd als het parent-thema wordt bijgewerkt.
 - `tc4plus_clean_rss`: geef `false` terug om de RSS-feed niet op te schonen.
+- `tc4plus_fix_pasted_nbsp`: geef `false` terug om harde spaties in geplakte tekst niet om te
+  zetten.
 - `tc4plus_lightbox_media_links`: geef `false` terug om afbeeldingen met een link naar hun
   bestand niet in de vergroting te openen.
 
