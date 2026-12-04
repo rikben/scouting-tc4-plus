@@ -34,6 +34,9 @@ function tc4plus_password_form( $output, $post = null ) {
 			'</p>';
 		$output = preg_replace( '~(<form\b[^>]*>)~', '$1' . $notice, $output, 1 );
 	}
-	return '<div class="tc4plus-protected">' . $output . '</div>';
+	// Eigen container: plugins die een pagina zelf weergeven (zoals PostX) zetten de inhoud
+	// zonder container in de pagina, waardoor het formulier tegen de linkerrand stond.
+	// Binnen een kolom is een extra container onschuldig (breedte 100%, geen opvulling).
+	return '<div class="container no-padding tc4plus-protected-wrap"><div class="tc4plus-protected">' . $output . '</div></div>';
 }
 add_filter( 'the_password_form', 'tc4plus_password_form', 20, 2 );

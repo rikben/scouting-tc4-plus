@@ -1,8 +1,7 @@
-{# Inhoud van een pagina of bericht, of het wachtwoordformulier als de inhoud beveiligd is. #}
+{# Inhoud van een pagina of bericht, of het wachtwoordformulier als de inhoud beveiligd is.
+   Het formulier brengt zijn eigen container mee (zie inc/password.php). #}
 {% if function('post_password_required', post.ID) %}
-	{% if wrap is not defined or wrap %}<div class="container no-padding">{% endif %}
 	{{ function('get_the_password_form', post.ID) }}
-	{% if wrap is not defined or wrap %}</div>{% endif %}
 {% else %}
 	{{ post.content }}
 {% endif %}
