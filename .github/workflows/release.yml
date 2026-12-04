@@ -1,7 +1,8 @@
 # Maakt de zip van het thema.
 # - Bij een gepubliceerde release: zet het versienummer in style.css gelijk aan de tag
 #   (v1.2.3 → 1.2.3) en hangt de zip aan de release. WordPress-sites halen hem daar op.
-# - Bij een pull request: de zip staat als artifact bij de run, om te testen.
+# - Bij een pull request of handmatig (Actions → Thema-zip maken → Run workflow): de zip
+#   staat als artifact bij de run, om te testen.
 
 name: Thema-zip maken
 
@@ -9,6 +10,7 @@ on:
   release:
     types: [published]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write # nodig om de zip aan de release te hangen
@@ -22,7 +24,7 @@ jobs:
 
     steps:
       - name: Code ophalen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Versie in style.css gelijkzetten met de tag
         if: github.event_name == 'release'
@@ -44,9 +46,9 @@ jobs:
           (cd build && zip -qr -X "../${THEME_SLUG}-${ARCHIVE_REF}.zip" "${THEME_SLUG}")
           unzip -l "${THEME_SLUG}-${ARCHIVE_REF}.zip" | tail -1
 
-      - name: Zip bewaren (pull request)
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+      - name: Zip bewaren (pull request of handmatig)
+        if: github.event_name != 'release'
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.THEME_SLUG }}-${{ env.ARCHIVE_REF }}
           path: ${{ env.THEME_SLUG }}-${{ env.ARCHIVE_REF }}.zip
